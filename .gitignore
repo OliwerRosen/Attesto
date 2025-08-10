@@ -1,0 +1,15 @@
+# Ignore Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Ignore build output
+bin/
+obj/
+
+# Ignore Rider files (if applicable)
+.idea/
+
+# Ignore logs, temp files
+*.log
+*.tmp
