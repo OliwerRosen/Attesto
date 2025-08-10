@@ -12,14 +12,24 @@ builder.Services.AddInfrastructureServices(configuration);
 builder.Services.AddApiServices(configuration);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
+builder.Services.AddSwaggerGen(opts =>
+{
+    //opts.SchemaFilter<OptionalSchemaFilter>();
+    //opts.SchemaFilter<DefaultValueSchemaFilter>();
+    //opts.SchemaFilter<EmptyStringDefaultSchemaFilter>();
+});
 
 var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseMiddleware<CompanyResolutionMiddleware>();
+//app.UseMiddleware<CompanyLookup>();
 
 app.UseFastEndpoints();
-app.UseSwagger();
+if (app.Environment.IsDevelopment())
+{
+    //app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 app.MapControllers();
 app.Run();

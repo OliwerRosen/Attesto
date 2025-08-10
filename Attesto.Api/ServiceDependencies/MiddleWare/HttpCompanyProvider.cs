@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Attesto.Infrastructure.Database;
+using Microsoft.AspNetCore.Http;
 
-namespace Attesto.Infrastructure.Database;
+namespace Attesto.Api.ServiceDependencies.MiddleWare;
 public sealed class HttpCompanyProvider : ICurrentCompanyProvider
 {
     private readonly IHttpContextAccessor _http;
