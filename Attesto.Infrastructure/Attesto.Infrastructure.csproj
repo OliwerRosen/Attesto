@@ -11,4 +11,8 @@
     <ProjectReference Include="..\Attesto.Domain\Attesto.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Database\" />
+  </ItemGroup>
+
 </Project>

@@ -1,15 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113 d17.12
+VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Attesto.Api", "Attesto\Attesto.Api.csproj", "{961F5244-1FA0-4210-A758-38A0947AF460}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Attesto.Domain", "Attesto.Domain\Attesto.Domain.csproj", "{A067B3BB-A7E2-4B44-8D71-5B31A3DA13AD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Attesto.Infrastructure", "Attesto.Infrastructure\Attesto.Infrastructure.csproj", "{2FB2FE19-A38A-4C80-9E82-F1F8454E6A4A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Attesto.Application", "Attesto.Application\Attesto.Application.csproj", "{84A8CA2F-AE74-4726-9D0B-4C2978B4863D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Attesto.Api", "Attesto.Api\Attesto.Api.csproj", "{5CC9F643-9D06-4800-A902-8A65D23F0269}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +17,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{961F5244-1FA0-4210-A758-38A0947AF460}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{961F5244-1FA0-4210-A758-38A0947AF460}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{961F5244-1FA0-4210-A758-38A0947AF460}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{961F5244-1FA0-4210-A758-38A0947AF460}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A067B3BB-A7E2-4B44-8D71-5B31A3DA13AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A067B3BB-A7E2-4B44-8D71-5B31A3DA13AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A067B3BB-A7E2-4B44-8D71-5B31A3DA13AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -33,6 +29,10 @@ Global
 		{84A8CA2F-AE74-4726-9D0B-4C2978B4863D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{84A8CA2F-AE74-4726-9D0B-4C2978B4863D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{84A8CA2F-AE74-4726-9D0B-4C2978B4863D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CC9F643-9D06-4800-A902-8A65D23F0269}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CC9F643-9D06-4800-A902-8A65D23F0269}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CC9F643-9D06-4800-A902-8A65D23F0269}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CC9F643-9D06-4800-A902-8A65D23F0269}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
