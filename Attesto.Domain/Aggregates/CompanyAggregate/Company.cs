@@ -1,7 +1,6 @@
-﻿using Attesto.Domain.Aggregates.CompanyAggregate;
-using Attesto.Domain.Seedwork;
+﻿using Attesto.Domain.Seedwork;
 
-namespace Attesto.Domain.Aggregates.Company;
+namespace Attesto.Domain.Aggregates.CompanyAggregate;
 public sealed class Company : Entity
 {
     public string Name { get; private set; }
@@ -12,15 +11,15 @@ public sealed class Company : Entity
     private readonly List<Invitation> _invitations = new();
     public string InboxEmail { get; private set; } = default!;
 
-    public Membership AddMember(Guid userId, bool isAdmin = false) 
+    public Membership AddMember(Guid userId, bool isAdmin = false)
     {
         return new Membership();
     }
     public void SuspendMember(Guid userId) { }
-    public Invitation Invite(string email, IEnumerable<Guid> roleIds, DateTimeOffset expiresAt) 
-    { 
+    public Invitation Invite(string email, IEnumerable<Guid> roleIds, DateTimeOffset expiresAt)
+    {
         return new Invitation();
     }
-    public Membership AcceptInvitation(string token, Guid userId) {  return null; }
+    public Membership AcceptInvitation(string token, Guid userId) { return null; }
 
 }

@@ -1,4 +1,4 @@
-﻿namespace Attesto.Domain.Aggregates.Role;
+﻿namespace Attesto.Domain.Aggregates.RoleAggregate;
 public enum RoleType
 {
     None = 0,

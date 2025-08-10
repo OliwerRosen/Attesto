@@ -1,4 +1,4 @@
-﻿namespace Attesto.Domain.Aggregates.Invoice;
+﻿namespace Attesto.Domain.Aggregates.InvoiceAggregate;
 public class Invoice
 {
 }
