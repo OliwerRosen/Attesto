@@ -18,9 +18,9 @@ public sealed class Invitation :Entity
     }
 
     public Guid CompanyId { get; set; }
-    public string Email { get; }
-    public string Token { get; }
-    public DateTimeOffset ExpiresAt { get; }
+    public string Email { get; private set; } = default!;
+    public string Token { get; private set; } = default!;
+    public DateTimeOffset ExpiresAt { get; private set; }
     public InvitationStatus Status { get; private set; }
     private readonly List<Guid> _intendedRoles = new();
     public IReadOnlyCollection<Guid> IntendedRoles => _intendedRoles;

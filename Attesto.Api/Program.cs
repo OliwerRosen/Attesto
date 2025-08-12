@@ -1,8 +1,7 @@
-﻿using Attesto.Api.ServiceDependencies;
-using Attesto.Api.ServiceDependencies.MiddleWare;
+﻿using Attesto.Api.Dev;
+using Attesto.Api.ServiceDependencies;
 using FastEndpoints;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
+using FastEndpoints.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -10,26 +9,41 @@ var configuration = builder.Configuration;
 builder.Services.AddApplicationServices(configuration);
 builder.Services.AddInfrastructureServices(configuration);
 builder.Services.AddApiServices(configuration);
+
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(opts =>
+builder.Services.AddFastEndpoints();
+
+builder.Services.SwaggerDocument(o =>
 {
-    //opts.SchemaFilter<OptionalSchemaFilter>();
-    //opts.SchemaFilter<DefaultValueSchemaFilter>();
-    //opts.SchemaFilter<EmptyStringDefaultSchemaFilter>();
+    o.DocumentSettings = s =>
+    {
+        s.Title = "Attesto API";
+        s.Version = "v1";
+
+        // ⬇️ call AddAuth on *s* (NSwag OpenApiDocumentGeneratorSettings)
+        s.AddAuth("Bearer", new NSwag.OpenApiSecurityScheme
+        {
+            Type = NSwag.OpenApiSecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = NSwag.OpenApiSecurityApiKeyLocation.Header,
+            Name = "Authorization",
+            Description = "Paste only the JWT token (no 'Bearer ' prefix)."
+        });
+    };
 });
 
 var app = builder.Build();
+
 app.UseAuthentication();
 app.UseAuthorization();
-//app.UseMiddleware<CompanyLookup>();
-
 app.UseFastEndpoints();
+
 if (app.Environment.IsDevelopment())
 {
-    //app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    await app.EnsureSeededAsync();
+    app.UseSwaggerGen(); // FastEndpoints.Swagger UI
 }
+
 app.MapControllers();
 app.Run();

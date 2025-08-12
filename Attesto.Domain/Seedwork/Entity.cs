@@ -8,7 +8,7 @@ public abstract class Entity : TimeStamp
         protected set { _Id = value; }
     }
 
-    public byte[] RowVersion { get; private set; } = default!;
+    public long Version { get; private set; }
 
     private readonly List<IDomainEvent> _domainEvents = new();
     public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents;
